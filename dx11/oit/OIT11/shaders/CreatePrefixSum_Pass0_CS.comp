@@ -1,0 +1,42 @@
+// Ported from DirectX SDK Samples OIT11 OIT_CS.hlsl, CreatePrefixSum_Pass0_CS (MIT, Microsoft)
+#version 450
+
+layout(set = 0, binding = 0, std140) uniform CB
+{
+    uvec4 g_param;
+};
+
+layout(set = 2, binding = 0, std430) readonly buffer FragmentCountBlock
+{
+    uint fragmentCount[];
+};
+layout(set = 2, binding = 3, std430) buffer PrefixSumBlock
+{
+    uint prefixSum[];
+};
+
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+
+// First pass of the prefix sum creation algorithm.  Converts a 2D buffer to a 1D buffer,
+// and sums every other value with the previous value.
+void main()
+{
+    uint g_nFrameWidth = g_param.x;
+    uint g_nFrameHeight = g_param.y;
+    uvec3 nGid = gl_WorkGroupID;
+
+    int nThreadNum = int(nGid.y * g_nFrameWidth + nGid.x);
+    if (nThreadNum % 2 == 0)
+    {
+        prefixSum[nThreadNum] = fragmentCount[nGid.y * g_nFrameWidth + nGid.x];
+
+        // Add the Fragment count to the next bin
+        if (uint(nThreadNum + 1) < g_nFrameWidth * g_nFrameHeight)
+        {
+            uvec2 nextUV;
+            nextUV.x = uint(nThreadNum + 1) % g_nFrameWidth;
+            nextUV.y = uint(nThreadNum + 1) / g_nFrameWidth;
+            prefixSum[nThreadNum + 1] = prefixSum[nThreadNum] + fragmentCount[nextUV.y * g_nFrameWidth + nextUV.x];
+        }
+    }
+}

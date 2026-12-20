@@ -1,0 +1,111 @@
+// Ported from DirectX SDK Samples OIT11 OIT_CS.hlsl, SortAndRenderCS (MIT, Microsoft)
+#version 450
+
+layout(set = 0, binding = 0, std140) uniform CB
+{
+    uvec4 g_param;
+};
+
+layout(set = 2, binding = 0, std430) readonly buffer FragmentCountBlock
+{
+    uint fragmentCount[];
+};
+layout(set = 2, binding = 1, std430) readonly buffer DeepBufferDepthBlock
+{
+    float deepBufferDepth[];
+};
+layout(set = 2, binding = 2, std430) readonly buffer DeepBufferColorBlock
+{
+    uint deepBufferColorUINT[];
+};
+layout(set = 2, binding = 3, std430) readonly buffer PrefixSumBlock
+{
+    uint prefixSum[];
+};
+layout(set = 3, binding = 0, rgba8) uniform writeonly image2D frameBuffer;
+
+#define blocksize 1
+
+// Sort the fragments using a bitonic sort, then accumulate the fragments into the final result.
+shared int nIndex[32];
+
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+
+void main()
+{
+    uint g_nFrameWidth = g_param.x;
+    uvec3 nGid = gl_WorkGroupID;
+    uvec3 nGTid = gl_LocalInvocationID;
+
+    uint nThreadNum = nGid.y * g_nFrameWidth + nGid.x;
+
+    uint N = fragmentCount[nGid.y * g_nFrameWidth + nGid.x];
+
+    // log2(0) is -infinity and HLSL turns (int)(-infinity) into a shift count of 0: N2 is 1 for N = 0
+    uint N2 = (N == 0u) ? 1u : (1u << int(ceil(log2(float(N)))));
+
+    // prefixSum[nThreadNum - 1] with nThreadNum = 0 reads outside the buffer, which gives 0 in HLSL
+    uint nBase = (nThreadNum == 0u) ? 0u : prefixSum[nThreadNum - 1u];
+
+    float fDepth[32];
+    for (int i = 0; i < int(N); i++)
+    {
+        nIndex[i] = i;
+        fDepth[i] = deepBufferDepth[nBase + uint(i)];
+    }
+    for (int i = int(N); i < int(N2); i++)
+    {
+        nIndex[i] = i;
+        fDepth[i] = 1.1f;
+    }
+
+    uint idx = blocksize * nGTid.y + nGTid.x;
+
+    // Bitonic sort
+    for (int k = 2; k <= int(N2); k = 2 * k)
+    {
+        for (int j = k >> 1; j > 0; j = j >> 1)
+        {
+            for (int i = 0; i < int(N2); i++)
+            {
+                float di = fDepth[nIndex[i]];
+                int ixj = i ^ j;
+                if (ixj > i)
+                {
+                    float dixj = fDepth[nIndex[ixj]];
+                    if ((i & k) == 0 && di > dixj)
+                    {
+                        int temp = nIndex[i];
+                        nIndex[i] = nIndex[ixj];
+                        nIndex[ixj] = temp;
+                    }
+                    if ((i & k) != 0 && di < dixj)
+                    {
+                        int temp = nIndex[i];
+                        nIndex[i] = nIndex[ixj];
+                        nIndex[ixj] = temp;
+                    }
+                }
+            }
+        }
+    }
+
+    // Output the final result to the frame buffer
+    if (idx == 0u)
+    {
+        // Accumulate fragments into final result
+        vec4 result = vec4(0.0f);
+        for (int x = int(N) - 1; x >= 0; x--)
+        {
+            uint bufferValue = deepBufferColorUINT[nBase + uint(nIndex[x])];
+            vec4 color;
+            color.r = float((bufferValue >> 0) & 0xFFu) / 255.0f;
+            color.g = float((bufferValue >> 8) & 0xFFu) / 255.0f;
+            color.b = float((bufferValue >> 16) & 0xFFu) / 255.0f;
+            color.a = float((bufferValue >> 24) & 0xFFu) / 255.0f;
+            result = mix(result, color, color.a);
+        }
+        result.a = 1.0f;
+        imageStore(frameBuffer, ivec2(nGid.xy), result);
+    }
+}

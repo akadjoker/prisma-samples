@@ -7,3 +7,6 @@
 [submodule "external/math"]
 	path = external/math
 	url = https://github.com/akadjoker/math
+[submodule "external/zenc"]
+	path = external/zenc
+	url = https://github.com/akadjoker/zenc

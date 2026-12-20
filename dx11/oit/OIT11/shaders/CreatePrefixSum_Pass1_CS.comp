@@ -1,0 +1,38 @@
+// Ported from DirectX SDK Samples OIT11 OIT_CS.hlsl, CreatePrefixSum_Pass1_CS (MIT, Microsoft)
+#version 450
+
+layout(set = 0, binding = 0, std140) uniform CB
+{
+    uvec4 g_param;
+};
+
+layout(set = 2, binding = 3, std430) buffer PrefixSumBlock
+{
+    uint prefixSum[];
+};
+
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+
+// Second and following passes.  Each pass distributes the sum of the first half of the group
+// to the second half of the group.  There are n/groupsize groups in each pass.
+// Each pass increases the group size until it is the size of the buffer.
+// The resulting buffer holds the prefix sum of all preceding values in each
+// position
+void main()
+{
+    uint g_nFrameWidth = g_param.x;
+    uint g_nFrameHeight = g_param.y;
+    uint g_nPassSize = g_param.z;
+    uvec3 nGid = gl_WorkGroupID;
+
+    int nThreadNum = int(nGid.x);
+
+    // HLSL returns 0 for a read of a structured buffer past its end, and the last group of a pass reads there when the pass size is larger than the buffer
+    // (8192, 32768 and 65536 at 320 x 240); the read has no defined value in Vulkan and GLSL without robust buffer access, so it is guarded
+    uint nSource = uint(nThreadNum) * g_nPassSize + g_nPassSize / 2u - 1u;
+    int nValue = nSource < g_nFrameWidth * g_nFrameHeight ? int(prefixSum[nSource]) : 0;
+    for (uint i = uint(nThreadNum) * g_nPassSize + g_nPassSize / 2u; i < uint(nThreadNum) * g_nPassSize + g_nPassSize && i < g_nFrameWidth * g_nFrameHeight; i++)
+    {
+        prefixSum[i] = prefixSum[i] + uint(nValue);
+    }
+}

@@ -1,5 +1,0 @@
-
-#define _GLFW_PLATFORM_JOYSTICK_STATE         int nulljs
-#define _GLFW_PLATFORM_LIBRARY_JOYSTICK_STATE int nulljs
-
-#define _GLFW_PLATFORM_MAPPING_NAME ""

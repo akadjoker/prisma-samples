@@ -135,6 +135,9 @@ bool prefilterEnvironment(prisma::Driver* driver, prisma::TextureHandle source,
     pipelineDesc.targets.window = false;
     pipelineDesc.targets.colorCount = 1;
     pipelineDesc.targets.colors[0] = prisma::TextureFormat::RGBA16F;
+    pipelineDesc.uniformBlocks[0].name = "Params";
+    pipelineDesc.uniformBlocks[0].slot = 0;
+    pipelineDesc.uniformBlockCount = 1;
     pipelineDesc.debugName = "prefilter pipeline";
     const prisma::PipelineHandle pipeline = driver->createPipeline(pipelineDesc);
     driver->destroy(vertexShader);

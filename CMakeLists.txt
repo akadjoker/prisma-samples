@@ -14,8 +14,24 @@ option(SAMPLES_HEADLESS "Build the demos without a window system, for screenshot
 set(PRISMA_MEDIA_DIR "" CACHE PATH "Folder with the media the demos load")
 set(PRISMA_MODELS_DIR "" CACHE PATH "glTF models used by the viewer demos and the tests")
 
+option(SAMPLES_ZENC "Build prisma_cs (zenc with the prisma natives) for the C# samples in dx11" OFF)
+
+# zen_plataform comes first: prisma's zenc binding takes the platform target when it already exists.
+if(SAMPLES_HEADLESS)
+  find_library(PRISMA_EGL EGL REQUIRED)
+  set(PLATFORM_USE_FAKE ON CACHE BOOL "" FORCE)
+endif()
+set(PLATFORM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(PLATFORM_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+add_subdirectory(external/zen_plataform EXCLUDE_FROM_ALL)
+
 set(PRISMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+if(SAMPLES_ZENC)
+  set(PRISMA_ZENC ON CACHE BOOL "" FORCE)
+  set(ZENC_DIR ${PROJECT_SOURCE_DIR}/external/zenc CACHE PATH "" FORCE)
+endif()
 add_subdirectory(external/prisma)
+find_package(Vulkan QUIET)
 
 set(PRISMA_ROOT_DIR ${PROJECT_SOURCE_DIR}/external/prisma)
 set(PRISMA_SHADER_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/common/shaders)
@@ -24,15 +40,6 @@ include(${PRISMA_ROOT_DIR}/cmake/PrismaShaders.cmake)
 if(NOT PRISMA_OPENGL)
   message(FATAL_ERROR "prisma samples: the demos need the OpenGL backend")
 endif()
-find_package(Vulkan QUIET)
-if(SAMPLES_HEADLESS)
-  find_library(PRISMA_EGL EGL REQUIRED)
-  set(PLATFORM_USE_FAKE ON CACHE BOOL "" FORCE)
-endif()
-
-set(PLATFORM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-set(PLATFORM_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-add_subdirectory(external/zen_plataform EXCLUDE_FROM_ALL)
 
 add_library(mathc STATIC external/math/mathc.cpp)
 target_include_directories(mathc PUBLIC external/math)
