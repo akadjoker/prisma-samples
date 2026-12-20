@@ -186,6 +186,9 @@ int main(int argc, char** argv)
     cubeDesc.targets.colors[0] = prisma::TextureFormat::RGBA8;
     cubeDesc.targets.depth = prisma::TextureFormat::Depth32F;
     cubeDesc.targets.samples = samples;
+    cubeDesc.uniformBlockCount = 1;
+    cubeDesc.uniformBlocks[0].name = "Object";
+    cubeDesc.uniformBlocks[0].slot = 0;
     cubeDesc.debugName = "offscreen cube pipeline";
     const prisma::PipelineHandle cubePipeline = driver->createPipeline(cubeDesc);
 
@@ -199,6 +202,9 @@ int main(int argc, char** argv)
     quadDesc.attributes[0].format = prisma::VertexFormat::Float2;
     quadDesc.attributes[0].offset = 0;
     quadDesc.topology = prisma::Topology::TriangleStrip;
+    quadDesc.uniformBlockCount = 1;
+    quadDesc.uniformBlocks[0].name = "Object";
+    quadDesc.uniformBlocks[0].slot = 0;
     quadDesc.debugName = "window quad pipeline";
     const prisma::PipelineHandle quadPipeline = driver->createPipeline(quadDesc);
 

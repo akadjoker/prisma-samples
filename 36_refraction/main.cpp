@@ -247,6 +247,15 @@ int main(int argc, char** argv)
     refractionPipelineDesc.depthTest = true;
     refractionPipelineDesc.cullMode = prisma::CullMode::Back;
     setTargetFormats(&refractionPipelineDesc, true);
+    refractionPipelineDesc.uniformBlockCount = 4;
+    refractionPipelineDesc.uniformBlocks[0].name = "Frame";
+    refractionPipelineDesc.uniformBlocks[0].slot = 0;
+    refractionPipelineDesc.uniformBlocks[1].name = "Ibl";
+    refractionPipelineDesc.uniformBlocks[1].slot = 1;
+    refractionPipelineDesc.uniformBlocks[2].name = "Object";
+    refractionPipelineDesc.uniformBlocks[2].slot = 2;
+    refractionPipelineDesc.uniformBlocks[3].name = "Refraction";
+    refractionPipelineDesc.uniformBlocks[3].slot = 7;
     refractionPipelineDesc.debugName = "refraction";
     const prisma::PipelineHandle refractionPipeline = driver->createPipeline(refractionPipelineDesc);
 
@@ -256,6 +265,9 @@ int main(int argc, char** argv)
     skyDesc.depthTest = false;
     skyDesc.depthWrite = false;
     setTargetFormats(&skyDesc, true);
+    skyDesc.uniformBlockCount = 1;
+    skyDesc.uniformBlocks[0].name = "Frame";
+    skyDesc.uniformBlocks[0].slot = 0;
     skyDesc.debugName = "sky";
     const prisma::PipelineHandle skyPipeline = driver->createPipeline(skyDesc);
 

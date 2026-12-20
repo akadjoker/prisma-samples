@@ -88,6 +88,11 @@ bool createSunShadow(prisma::Driver* driver, unsigned size, const SunShadowParam
     pipelineDesc.targets.depth = prisma::TextureFormat::Depth32F;
     pipelineDesc.depthBiasConstant = 2.0f;
     pipelineDesc.depthBiasSlope = 2.0f;
+    pipelineDesc.uniformBlockCount = 2;
+    pipelineDesc.uniformBlocks[0].name = "Frame";
+    pipelineDesc.uniformBlocks[0].slot = 0;
+    pipelineDesc.uniformBlocks[1].name = "Object";
+    pipelineDesc.uniformBlocks[1].slot = 2;
     pipelineDesc.debugName = "sun shadow";
     out->pipeline = driver->createPipeline(pipelineDesc);
     driver->destroy(vertex);

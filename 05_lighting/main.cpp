@@ -149,6 +149,9 @@ int main(int argc, char** argv)
     litDesc.attributes[1].offset = sizeof(float) * 3;
     litDesc.depthTest = true;
     litDesc.cullMode = prisma::CullMode::Back;
+    litDesc.uniformBlockCount = 1;
+    litDesc.uniformBlocks[0].name = "Scene";
+    litDesc.uniformBlocks[0].slot = 0;
     litDesc.debugName = "lit pipeline";
     const prisma::PipelineHandle litPipeline = driver->createPipeline(litDesc);
 
@@ -156,6 +159,9 @@ int main(int argc, char** argv)
     markerDesc.vertexShader = markerVertex;
     markerDesc.fragmentShader = markerFragment;
     markerDesc.attributeCount = 1;
+    markerDesc.uniformBlockCount = 1;
+    markerDesc.uniformBlocks[0].name = "Marker";
+    markerDesc.uniformBlocks[0].slot = 0;
     markerDesc.debugName = "marker pipeline";
     const prisma::PipelineHandle markerPipeline = driver->createPipeline(markerDesc);
 

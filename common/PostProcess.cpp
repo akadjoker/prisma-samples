@@ -134,14 +134,19 @@ bool createPostProcess(prisma::Driver* driver, unsigned width, unsigned height,
     down2xDesc.fragmentShader = down2xFragment;
     down2xDesc.depthWrite = false;
     offscreenFormat(&down2xDesc, prisma::TextureFormat::RGBA16F);
+    down2xDesc.uniformBlockCount = 1;
+    down2xDesc.uniformBlocks[0].name = "Params";
+    down2xDesc.uniformBlocks[0].slot = 0;
     down2xDesc.debugName = "bloom down 2x";
     out->down2x = driver->createPipeline(down2xDesc);
     prisma::PipelineDesc down13Desc = down2xDesc;
     down13Desc.fragmentShader = down13Fragment;
+    down13Desc.uniformBlockCount = 0;
     down13Desc.debugName = "bloom down 13";
     out->down13 = driver->createPipeline(down13Desc);
     prisma::PipelineDesc down9Desc = down2xDesc;
     down9Desc.fragmentShader = down9Fragment;
+    down9Desc.uniformBlockCount = 0;
     down9Desc.debugName = "bloom down 9";
     out->down9 = driver->createPipeline(down9Desc);
     prisma::PipelineDesc upDesc = down2xDesc;
@@ -159,6 +164,9 @@ bool createPostProcess(prisma::Driver* driver, unsigned width, unsigned height,
     finalDesc.fragmentShader = finalFragment;
     finalDesc.depthWrite = false;
     offscreenFormat(&finalDesc, prisma::TextureFormat::RGBA8);
+    finalDesc.uniformBlockCount = 1;
+    finalDesc.uniformBlocks[0].name = "Post";
+    finalDesc.uniformBlocks[0].slot = 0;
     finalDesc.debugName = "final pipeline";
     out->final = driver->createPipeline(finalDesc);
 
@@ -166,6 +174,9 @@ bool createPostProcess(prisma::Driver* driver, unsigned width, unsigned height,
     fxaaDesc.vertexShader = vertex;
     fxaaDesc.fragmentShader = fxaaFragment;
     fxaaDesc.depthWrite = false;
+    fxaaDesc.uniformBlockCount = 1;
+    fxaaDesc.uniformBlocks[0].name = "Params";
+    fxaaDesc.uniformBlocks[0].slot = 0;
     fxaaDesc.debugName = "fxaa pipeline";
     out->fxaa = driver->createPipeline(fxaaDesc);
 

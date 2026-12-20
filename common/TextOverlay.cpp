@@ -70,6 +70,9 @@ bool TextOverlay::create(prisma::Driver* driver)
     pipelineDesc.dstColor = prisma::BlendFactor::OneMinusSrcAlpha;
     pipelineDesc.srcAlpha = prisma::BlendFactor::One;
     pipelineDesc.dstAlpha = prisma::BlendFactor::OneMinusSrcAlpha;
+    pipelineDesc.uniformBlockCount = 1;
+    pipelineDesc.uniformBlocks[0].name = "Screen";
+    pipelineDesc.uniformBlocks[0].slot = 0;
     pipelineDesc.debugName = "overlay pipeline";
     pipeline_ = driver->createPipeline(pipelineDesc);
     driver->destroy(vertexShader);

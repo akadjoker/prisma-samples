@@ -343,11 +343,25 @@ int main(int argc, char** argv)
     sceneDesc.attributes[2].offset = sizeof(float) * 6;
     sceneDesc.depthTest = true;
     sceneDesc.cullMode = prisma::CullMode::Back;
+    sceneDesc.uniformBlockCount = 4;
+    sceneDesc.uniformBlocks[0].name = "Frame";
+    sceneDesc.uniformBlocks[0].slot = 0;
+    sceneDesc.uniformBlocks[1].name = "Ibl";
+    sceneDesc.uniformBlocks[1].slot = 1;
+    sceneDesc.uniformBlocks[2].name = "Object";
+    sceneDesc.uniformBlocks[2].slot = 2;
+    sceneDesc.uniformBlocks[3].name = "AreaLights";
+    sceneDesc.uniformBlocks[3].slot = 3;
     sceneDesc.debugName = "scene";
     const prisma::PipelineHandle scenePipeline = driver->createPipeline(sceneDesc);
 
     sceneDesc.fragmentShader = lightFragment;
     sceneDesc.cullMode = prisma::CullMode::None;
+    sceneDesc.uniformBlockCount = 2;
+    sceneDesc.uniformBlocks[0].name = "Frame";
+    sceneDesc.uniformBlocks[0].slot = 0;
+    sceneDesc.uniformBlocks[1].name = "Object";
+    sceneDesc.uniformBlocks[1].slot = 2;
     sceneDesc.debugName = "light quads";
     const prisma::PipelineHandle lightPipeline = driver->createPipeline(sceneDesc);
 

@@ -147,6 +147,9 @@ int main(int argc, char** argv)
     surfaceDesc.cullMode = prisma::CullMode::None;
     surfaceDesc.depthBiasConstant = 2.0f;
     surfaceDesc.depthBiasSlope = 1.5f;
+    surfaceDesc.uniformBlockCount = 1;
+    surfaceDesc.uniformBlocks[0].name = "Frame";
+    surfaceDesc.uniformBlocks[0].slot = 0;
     surfaceDesc.debugName = "surface pipeline";
     const prisma::PipelineHandle surfacePipeline = driver->createPipeline(surfaceDesc);
 

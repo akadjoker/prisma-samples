@@ -188,6 +188,9 @@ int main(int argc, char** argv)
     pipelineDesc.attributes[6].buffer = 1;
     pipelineDesc.depthTest = true;
     pipelineDesc.cullMode = prisma::CullMode::Back;
+    pipelineDesc.uniformBlockCount = 1;
+    pipelineDesc.uniformBlocks[0].name = "Frame";
+    pipelineDesc.uniformBlocks[0].slot = 0;
     pipelineDesc.debugName = "instancing pipeline";
     const prisma::PipelineHandle pipeline = driver->createPipeline(pipelineDesc);
 

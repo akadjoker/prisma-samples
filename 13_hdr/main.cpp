@@ -245,6 +245,9 @@ int main(int argc, char** argv)
     skyDesc.depthTest = false;
     skyDesc.depthWrite = false;
     setTargetFormats(&skyDesc, true);
+    skyDesc.uniformBlockCount = 1;
+    skyDesc.uniformBlocks[0].name = "Frame";
+    skyDesc.uniformBlocks[0].slot = 0;
     skyDesc.debugName = "sky pipeline";
     const prisma::PipelineHandle skyPipeline = driver->createPipeline(skyDesc);
 
@@ -255,6 +258,9 @@ int main(int argc, char** argv)
     ballDesc.depthTest = true;
     ballDesc.cullMode = prisma::CullMode::Back;
     setTargetFormats(&ballDesc, true);
+    ballDesc.uniformBlockCount = 1;
+    ballDesc.uniformBlocks[0].name = "Frame";
+    ballDesc.uniformBlocks[0].slot = 0;
     ballDesc.debugName = "ball pipeline";
     const prisma::PipelineHandle ballPipeline = driver->createPipeline(ballDesc);
 
@@ -263,6 +269,9 @@ int main(int argc, char** argv)
     brightDesc.fragmentShader = brightFragment;
     brightDesc.depthWrite = false;
     setTargetFormats(&brightDesc, false);
+    brightDesc.uniformBlockCount = 1;
+    brightDesc.uniformBlocks[0].name = "Post";
+    brightDesc.uniformBlocks[0].slot = 0;
     brightDesc.debugName = "bright pipeline";
     const prisma::PipelineHandle brightPipeline = driver->createPipeline(brightDesc);
 
@@ -275,6 +284,9 @@ int main(int argc, char** argv)
     finalDesc.vertexShader = fullscreenVertex;
     finalDesc.fragmentShader = finalFragment;
     finalDesc.depthWrite = false;
+    finalDesc.uniformBlockCount = 1;
+    finalDesc.uniformBlocks[0].name = "Post";
+    finalDesc.uniformBlocks[0].slot = 0;
     finalDesc.debugName = "final pipeline";
     const prisma::PipelineHandle finalPipeline = driver->createPipeline(finalDesc);
 

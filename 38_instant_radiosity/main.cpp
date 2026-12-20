@@ -401,6 +401,23 @@ int main(int argc, char** argv)
     sceneDesc.attributes[2].offset = sizeof(float) * 6;
     sceneDesc.depthTest = true;
     sceneDesc.cullMode = prisma::CullMode::Back;
+    sceneDesc.uniformBlockCount = 8;
+    sceneDesc.uniformBlocks[0].name = "Frame";
+    sceneDesc.uniformBlocks[0].slot = 0;
+    sceneDesc.uniformBlocks[1].name = "Ibl";
+    sceneDesc.uniformBlocks[1].slot = 1;
+    sceneDesc.uniformBlocks[2].name = "Object";
+    sceneDesc.uniformBlocks[2].slot = 2;
+    sceneDesc.uniformBlocks[3].name = "Cluster";
+    sceneDesc.uniformBlocks[3].slot = 3;
+    sceneDesc.uniformBlocks[4].name = "Lights";
+    sceneDesc.uniformBlocks[4].slot = 4;
+    sceneDesc.uniformBlocks[5].name = "Froxels";
+    sceneDesc.uniformBlocks[5].slot = 5;
+    sceneDesc.uniformBlocks[6].name = "Records";
+    sceneDesc.uniformBlocks[6].slot = 6;
+    sceneDesc.uniformBlocks[7].name = "Direct";
+    sceneDesc.uniformBlocks[7].slot = 7;
     sceneDesc.debugName = "scene";
     const prisma::PipelineHandle scenePipeline = driver->createPipeline(sceneDesc);
 
@@ -411,6 +428,11 @@ int main(int argc, char** argv)
     sceneDesc.targets.colors[1] = prisma::TextureFormat::RGBA16F;
     sceneDesc.targets.colors[2] = prisma::TextureFormat::RGBA16F;
     sceneDesc.targets.depth = prisma::TextureFormat::Depth32F;
+    sceneDesc.uniformBlockCount = 2;
+    sceneDesc.uniformBlocks[0].name = "Frame";
+    sceneDesc.uniformBlocks[0].slot = 0;
+    sceneDesc.uniformBlocks[1].name = "Object";
+    sceneDesc.uniformBlocks[1].slot = 2;
     sceneDesc.debugName = "reflective shadow map";
     const prisma::PipelineHandle mapPipeline = driver->createPipeline(sceneDesc);
 

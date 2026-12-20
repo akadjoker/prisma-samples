@@ -183,6 +183,9 @@ bool buildScene(prisma::Driver* driver, const char* relative, bool columns,
         momentDesc.targets.colorCount = 1;
         momentDesc.targets.colors[0] = prisma::TextureFormat::RG32F;
         momentDesc.targets.depth = prisma::TextureFormat::Depth32F;
+        momentDesc.uniformBlockCount = 1;
+        momentDesc.uniformBlocks[0].name = "Light";
+        momentDesc.uniformBlocks[0].slot = 0;
         momentDesc.debugName = "moment pipeline";
         scene->momentPipelines.push_back(driver->createPipeline(momentDesc));
 
@@ -192,6 +195,9 @@ bool buildScene(prisma::Driver* driver, const char* relative, bool columns,
         if (!mesh.layout(representatives[l], &sceneDesc)) return false;
         sceneDesc.depthTest = true;
         sceneDesc.cullMode = prisma::CullMode::Back;
+        sceneDesc.uniformBlockCount = 1;
+        sceneDesc.uniformBlocks[0].name = "Frame";
+        sceneDesc.uniformBlocks[0].slot = 0;
         sceneDesc.debugName = "variance scene pipeline";
         scene->scenePipelines.push_back(driver->createPipeline(sceneDesc));
 
@@ -412,6 +418,9 @@ int main(int argc, char** argv)
     blurDesc.targets.window = false;
     blurDesc.targets.colorCount = 1;
     blurDesc.targets.colors[0] = prisma::TextureFormat::RG32F;
+    blurDesc.uniformBlockCount = 1;
+    blurDesc.uniformBlocks[0].name = "Blur";
+    blurDesc.uniformBlocks[0].slot = 0;
     blurDesc.debugName = "blur pipeline";
     const prisma::PipelineHandle blurPipeline = driver->createPipeline(blurDesc);
 

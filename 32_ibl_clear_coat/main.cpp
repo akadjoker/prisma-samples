@@ -157,6 +157,11 @@ int main(int argc, char** argv)
     coatDesc.attributes[1].offset = offsetof(zenapp::GltfVertex, normal);
     coatDesc.depthTest = true;
     coatDesc.cullMode = prisma::CullMode::Back;
+    coatDesc.uniformBlockCount = 2;
+    coatDesc.uniformBlocks[0].name = "Frame";
+    coatDesc.uniformBlocks[0].slot = 0;
+    coatDesc.uniformBlocks[1].name = "Ibl";
+    coatDesc.uniformBlocks[1].slot = 1;
     coatDesc.debugName = "clear coat pipeline";
     const prisma::PipelineHandle coatPipeline = driver->createPipeline(coatDesc);
 
@@ -165,6 +170,9 @@ int main(int argc, char** argv)
     skyDesc.fragmentShader = skyFragment;
     skyDesc.depthTest = false;
     skyDesc.depthWrite = false;
+    skyDesc.uniformBlockCount = 1;
+    skyDesc.uniformBlocks[0].name = "Frame";
+    skyDesc.uniformBlocks[0].slot = 0;
     skyDesc.debugName = "sky pipeline";
     const prisma::PipelineHandle skyPipeline = driver->createPipeline(skyDesc);
 

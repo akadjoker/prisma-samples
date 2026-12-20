@@ -213,6 +213,9 @@ int main(int argc, char** argv)
                                                  : prisma::TextureFormat::RGBA8;
         pipelineDesc.targets.depth = prisma::TextureFormat::Depth32F;
     }
+    pipelineDesc.uniformBlockCount = 1;
+    pipelineDesc.uniformBlocks[0].name = "Frame";
+    pipelineDesc.uniformBlocks[0].slot = 0;
     pipelineDesc.debugName = "cube pipeline";
     const prisma::PipelineHandle pipeline = driver->createPipeline(pipelineDesc);
 

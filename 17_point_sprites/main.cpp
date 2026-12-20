@@ -159,6 +159,9 @@ int main(int argc, char** argv)
     pipelineDesc.dstColor = prisma::BlendFactor::One;
     pipelineDesc.srcAlpha = prisma::BlendFactor::One;
     pipelineDesc.dstAlpha = prisma::BlendFactor::One;
+    pipelineDesc.uniformBlockCount = 1;
+    pipelineDesc.uniformBlocks[0].name = "Frame";
+    pipelineDesc.uniformBlocks[0].slot = 0;
     pipelineDesc.debugName = "sprite pipeline";
     const prisma::PipelineHandle pipeline = driver->createPipeline(pipelineDesc);
 

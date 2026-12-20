@@ -164,6 +164,11 @@ bool createSsao(prisma::Driver* driver, const SsaoDesc& desc, Ssao* out)
     structureDesc.targets.window = false;
     structureDesc.targets.colorCount = 0;
     structureDesc.targets.depth = prisma::TextureFormat::Depth32F;
+    structureDesc.uniformBlockCount = 2;
+    structureDesc.uniformBlocks[0].name = "Frame";
+    structureDesc.uniformBlocks[0].slot = 0;
+    structureDesc.uniformBlocks[1].name = "Object";
+    structureDesc.uniformBlocks[1].slot = 2;
     structureDesc.debugName = "structure";
     out->structure = driver->createPipeline(structureDesc);
     structureDesc.cullMode = prisma::CullMode::None;
@@ -180,6 +185,9 @@ bool createSsao(prisma::Driver* driver, const SsaoDesc& desc, Ssao* out)
     mipDesc.targets.window = false;
     mipDesc.targets.colorCount = 0;
     mipDesc.targets.depth = prisma::TextureFormat::Depth32F;
+    mipDesc.uniformBlockCount = 1;
+    mipDesc.uniformBlocks[0].name = "Params";
+    mipDesc.uniformBlocks[0].slot = 0;
     mipDesc.debugName = "structure mip";
     out->mip = driver->createPipeline(mipDesc);
 
@@ -191,10 +199,16 @@ bool createSsao(prisma::Driver* driver, const SsaoDesc& desc, Ssao* out)
     saoDesc.targets.colorCount = 1;
     saoDesc.targets.colors[0] = prisma::TextureFormat::RGBA8;
     saoDesc.targets.depth = prisma::TextureFormat::None;
+    saoDesc.uniformBlockCount = 1;
+    saoDesc.uniformBlocks[0].name = "Sao";
+    saoDesc.uniformBlocks[0].slot = 0;
     saoDesc.debugName = "sao";
     out->sao = driver->createPipeline(saoDesc);
     prisma::PipelineDesc blurDesc = saoDesc;
     blurDesc.fragmentShader = blurFragment;
+    blurDesc.uniformBlockCount = 1;
+    blurDesc.uniformBlocks[0].name = "Blur";
+    blurDesc.uniformBlocks[0].slot = 0;
     blurDesc.debugName = "ssao blur";
     out->blur = driver->createPipeline(blurDesc);
 

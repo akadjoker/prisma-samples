@@ -148,6 +148,9 @@ bool createColorPyramid(prisma::Driver* driver, unsigned width, unsigned height,
     pipelineDesc.targets.colorCount = 1;
     pipelineDesc.targets.colors[0] = prisma::TextureFormat::RGBA16F;
     pipelineDesc.targets.depth = prisma::TextureFormat::None;
+    pipelineDesc.uniformBlockCount = 1;
+    pipelineDesc.uniformBlocks[0].name = "Blur";
+    pipelineDesc.uniformBlocks[0].slot = 0;
     pipelineDesc.debugName = "color pyramid blur";
     out->blur = driver->createPipeline(pipelineDesc);
     driver->destroy(vertex);

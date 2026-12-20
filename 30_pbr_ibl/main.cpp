@@ -192,6 +192,21 @@ int main(int argc, char** argv)
     pbrDesc.attributes[1].offset = sizeof(float) * 3;
     pbrDesc.depthTest = true;
     pbrDesc.cullMode = prisma::CullMode::Back;
+    pbrDesc.uniformBlockCount = 7;
+    pbrDesc.uniformBlocks[0].name = "Frame";
+    pbrDesc.uniformBlocks[0].slot = 0;
+    pbrDesc.uniformBlocks[1].name = "Ibl";
+    pbrDesc.uniformBlocks[1].slot = 1;
+    pbrDesc.uniformBlocks[2].name = "Object";
+    pbrDesc.uniformBlocks[2].slot = 2;
+    pbrDesc.uniformBlocks[3].name = "Cluster";
+    pbrDesc.uniformBlocks[3].slot = 3;
+    pbrDesc.uniformBlocks[4].name = "Lights";
+    pbrDesc.uniformBlocks[4].slot = 4;
+    pbrDesc.uniformBlocks[5].name = "Froxels";
+    pbrDesc.uniformBlocks[5].slot = 5;
+    pbrDesc.uniformBlocks[6].name = "Records";
+    pbrDesc.uniformBlocks[6].slot = 6;
     pbrDesc.debugName = "pbr pipeline";
     const prisma::PipelineHandle pbrPipeline = driver->createPipeline(pbrDesc);
 
@@ -200,6 +215,9 @@ int main(int argc, char** argv)
     skyDesc.fragmentShader = skyFragment;
     skyDesc.depthTest = false;
     skyDesc.depthWrite = false;
+    skyDesc.uniformBlockCount = 1;
+    skyDesc.uniformBlocks[0].name = "Frame";
+    skyDesc.uniformBlocks[0].slot = 0;
     skyDesc.debugName = "sky pipeline";
     const prisma::PipelineHandle skyPipeline = driver->createPipeline(skyDesc);
 

@@ -186,6 +186,9 @@ int main(int argc, char** argv)
     depthDesc.targets.window = false;
     depthDesc.targets.colorCount = 0;
     depthDesc.targets.depth = prisma::TextureFormat::Depth32F;
+    depthDesc.uniformBlockCount = 1;
+    depthDesc.uniformBlocks[0].name = "Shadow";
+    depthDesc.uniformBlocks[0].slot = 0;
     depthDesc.debugName = "depth pipeline";
     const prisma::PipelineHandle depthPipeline = driver->createPipeline(depthDesc);
 
@@ -195,6 +198,9 @@ int main(int argc, char** argv)
     if (ready) ready = scene.layout(0, &sceneDesc);
     sceneDesc.depthTest = true;
     sceneDesc.cullMode = prisma::CullMode::Back;
+    sceneDesc.uniformBlockCount = 1;
+    sceneDesc.uniformBlocks[0].name = "Frame";
+    sceneDesc.uniformBlocks[0].slot = 0;
     sceneDesc.debugName = "scene pipeline";
     const prisma::PipelineHandle scenePipeline = driver->createPipeline(sceneDesc);
 

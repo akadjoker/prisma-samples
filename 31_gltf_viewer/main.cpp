@@ -292,6 +292,25 @@ int main(int argc, char** argv)
     opaqueDesc.depthWrite = !usePrepass;
     opaqueDesc.depthCompare = usePrepass ? prisma::CompareOp::Equal : prisma::CompareOp::Less;
     opaqueDesc.cullMode = prisma::CullMode::Back;
+    opaqueDesc.uniformBlockCount = 9;
+    opaqueDesc.uniformBlocks[0].name = "Frame";
+    opaqueDesc.uniformBlocks[0].slot = 0;
+    opaqueDesc.uniformBlocks[1].name = "Ibl";
+    opaqueDesc.uniformBlocks[1].slot = 1;
+    opaqueDesc.uniformBlocks[2].name = "Object";
+    opaqueDesc.uniformBlocks[2].slot = 2;
+    opaqueDesc.uniformBlocks[3].name = "Cluster";
+    opaqueDesc.uniformBlocks[3].slot = 3;
+    opaqueDesc.uniformBlocks[4].name = "Lights";
+    opaqueDesc.uniformBlocks[4].slot = 4;
+    opaqueDesc.uniformBlocks[5].name = "Froxels";
+    opaqueDesc.uniformBlocks[5].slot = 5;
+    opaqueDesc.uniformBlocks[6].name = "Records";
+    opaqueDesc.uniformBlocks[6].slot = 6;
+    opaqueDesc.uniformBlocks[7].name = "Material";
+    opaqueDesc.uniformBlocks[7].slot = 7;
+    opaqueDesc.uniformBlocks[8].name = "LightShadows";
+    opaqueDesc.uniformBlocks[8].slot = 8;
     opaqueDesc.debugName = "gltf opaque";
     const prisma::PipelineHandle opaquePipeline = driver->createPipeline(opaqueDesc);
 
@@ -316,6 +335,9 @@ int main(int argc, char** argv)
     skyDesc.fragmentShader = skyFragment;
     skyDesc.depthTest = false;
     skyDesc.depthWrite = false;
+    skyDesc.uniformBlockCount = 1;
+    skyDesc.uniformBlocks[0].name = "Frame";
+    skyDesc.uniformBlocks[0].slot = 0;
     skyDesc.debugName = "sky pipeline";
     const prisma::PipelineHandle skyPipeline = driver->createPipeline(skyDesc);
 
@@ -341,6 +363,17 @@ int main(int argc, char** argv)
         depthDesc.depthTest = true;
         depthDesc.cullMode = (variant & 2) ? prisma::CullMode::None : prisma::CullMode::Back;
         depthDesc.colorMask = 0;
+        depthDesc.uniformBlockCount = 2;
+        depthDesc.uniformBlocks[0].name = "Frame";
+        depthDesc.uniformBlocks[0].slot = 0;
+        depthDesc.uniformBlocks[1].name = "Object";
+        depthDesc.uniformBlocks[1].slot = 2;
+        if (variant & 1)
+        {
+            depthDesc.uniformBlocks[2].name = "Material";
+            depthDesc.uniformBlocks[2].slot = 7;
+            depthDesc.uniformBlockCount = 3;
+        }
         depthDesc.debugName = "gltf depth";
         depthPipelines[variant] = driver->createPipeline(depthDesc);
 

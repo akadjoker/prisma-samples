@@ -262,6 +262,11 @@ int main(int argc, char** argv)
     floorDesc.attributes[1].offset = sizeof(float) * 3;
     floorDesc.depthTest = true;
     floorDesc.depthWrite = true;
+    floorDesc.uniformBlockCount = 2;
+    floorDesc.uniformBlocks[0].name = "Frame";
+    floorDesc.uniformBlocks[0].slot = 0;
+    floorDesc.uniformBlocks[1].name = "Object";
+    floorDesc.uniformBlocks[1].slot = 1;
     floorDesc.debugName = "floor";
     const prisma::PipelineHandle floorPipeline = driver->createPipeline(floorDesc);
 
@@ -305,6 +310,9 @@ int main(int argc, char** argv)
     resolveDesc.storageBuffers[0].slot = 0;
     resolveDesc.storageBuffers[1].name = "Nodes";
     resolveDesc.storageBuffers[1].slot = 1;
+    resolveDesc.uniformBlockCount = 1;
+    resolveDesc.uniformBlocks[0].name = "Frame";
+    resolveDesc.uniformBlocks[0].slot = 0;
     resolveDesc.debugName = "resolve lists";
     const prisma::PipelineHandle resolvePipeline = driver->createPipeline(resolveDesc);
 

@@ -177,6 +177,9 @@ bool buildScene(prisma::Driver* driver, const char* relative, bool columns,
         depthDesc.targets.window = false;
         depthDesc.targets.colorCount = 0;
         depthDesc.targets.depth = prisma::TextureFormat::Depth32F;
+        depthDesc.uniformBlockCount = 1;
+        depthDesc.uniformBlocks[0].name = "Shadow";
+        depthDesc.uniformBlocks[0].slot = 0;
         depthDesc.debugName = "cascade depth pipeline";
         scene->depthPipelines.push_back(driver->createPipeline(depthDesc));
 
@@ -186,6 +189,9 @@ bool buildScene(prisma::Driver* driver, const char* relative, bool columns,
         if (!mesh.layout(representatives[l], &sceneDesc)) return false;
         sceneDesc.depthTest = true;
         sceneDesc.cullMode = prisma::CullMode::Back;
+        sceneDesc.uniformBlockCount = 1;
+        sceneDesc.uniformBlocks[0].name = "Frame";
+        sceneDesc.uniformBlocks[0].slot = 0;
         sceneDesc.debugName = "cascade scene pipeline";
         scene->scenePipelines.push_back(driver->createPipeline(sceneDesc));
 

@@ -418,6 +418,19 @@ int main(int argc, char** argv)
     materialPipelineDesc.depthTest = true;
     materialPipelineDesc.cullMode = prisma::CullMode::Back;
     setTargetFormats(&materialPipelineDesc, true);
+    materialPipelineDesc.uniformBlockCount = 6;
+    materialPipelineDesc.uniformBlocks[0].name = "Frame";
+    materialPipelineDesc.uniformBlocks[0].slot = 0;
+    materialPipelineDesc.uniformBlocks[1].name = "Ibl";
+    materialPipelineDesc.uniformBlocks[1].slot = 1;
+    materialPipelineDesc.uniformBlocks[2].name = "Object";
+    materialPipelineDesc.uniformBlocks[2].slot = 2;
+    materialPipelineDesc.uniformBlocks[3].name = "Material";
+    materialPipelineDesc.uniformBlocks[3].slot = 7;
+    materialPipelineDesc.uniformBlocks[4].name = "SunShadow";
+    materialPipelineDesc.uniformBlocks[4].slot = 8;
+    materialPipelineDesc.uniformBlocks[5].name = "AoParams";
+    materialPipelineDesc.uniformBlocks[5].slot = 9;
     materialPipelineDesc.debugName = "material";
     const prisma::PipelineHandle materialPipeline = driver->createPipeline(materialPipelineDesc);
     prisma::PipelineDesc floorPipelineDesc = materialPipelineDesc;
@@ -431,6 +444,9 @@ int main(int argc, char** argv)
     skyDesc.depthTest = false;
     skyDesc.depthWrite = false;
     setTargetFormats(&skyDesc, true);
+    skyDesc.uniformBlockCount = 1;
+    skyDesc.uniformBlocks[0].name = "Frame";
+    skyDesc.uniformBlocks[0].slot = 0;
     skyDesc.debugName = "sky";
     const prisma::PipelineHandle skyPipeline = driver->createPipeline(skyDesc);
 

@@ -223,6 +223,9 @@ int main(int argc, char** argv)
     drawDesc.dstColor = prisma::BlendFactor::One;
     drawDesc.srcAlpha = prisma::BlendFactor::One;
     drawDesc.dstAlpha = prisma::BlendFactor::One;
+    drawDesc.uniformBlockCount = 1;
+    drawDesc.uniformBlocks[0].name = "Frame";
+    drawDesc.uniformBlocks[0].slot = 0;
     drawDesc.debugName = "n-body draw";
     const prisma::PipelineHandle drawPipeline = driver->createPipeline(drawDesc);
 

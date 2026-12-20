@@ -176,6 +176,9 @@ int main(int argc, char** argv)
     cubeDesc.cullMode = prisma::CullMode::Back;
 
     prisma::PipelineHandle cubePipelines[3];
+    cubeDesc.uniformBlockCount = 1;
+    cubeDesc.uniformBlocks[0].name = "Object";
+    cubeDesc.uniformBlocks[0].slot = 0;
     cubeDesc.debugName = "cube without stencil";
     cubePipelines[0] = driver->createPipeline(cubeDesc);
     setCubeStencil(&cubeDesc, prisma::CompareOp::Equal);

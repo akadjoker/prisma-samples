@@ -174,6 +174,9 @@ int main(int argc, char** argv)
         ready = mesh.layout(m, &pipelineDesc) && ready;
         pipelineDesc.depthTest = true;
         pipelineDesc.cullMode = prisma::CullMode::Back;
+        pipelineDesc.uniformBlockCount = 1;
+        pipelineDesc.uniformBlocks[0].name = "Skin";
+        pipelineDesc.uniformBlocks[0].slot = 0;
         pipelineDesc.debugName = "soldier pipeline";
         pipelines.push_back(driver->createPipeline(pipelineDesc));
         ready = ready && pipelines[m].valid();
@@ -190,6 +193,9 @@ int main(int argc, char** argv)
     groundDesc.attributes[0].offset = 0;
     groundDesc.depthTest = true;
     groundDesc.cullMode = prisma::CullMode::None;
+    groundDesc.uniformBlockCount = 1;
+    groundDesc.uniformBlocks[0].name = "Ground";
+    groundDesc.uniformBlocks[0].slot = 0;
     groundDesc.debugName = "ground pipeline";
     const prisma::PipelineHandle groundPipeline = driver->createPipeline(groundDesc);
 

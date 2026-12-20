@@ -123,6 +123,9 @@ int main(int argc, char** argv)
     curvedDesc.cullMode = prisma::CullMode::None;
     curvedDesc.depthBiasConstant = 2.0f;
     curvedDesc.depthBiasSlope = 1.5f;
+    curvedDesc.uniformBlockCount = 1;
+    curvedDesc.uniformBlocks[0].name = "Frame";
+    curvedDesc.uniformBlocks[0].slot = 0;
     curvedDesc.debugName = "curved pipeline";
     const prisma::PipelineHandle curvedPipeline = driver->createPipeline(curvedDesc);
 

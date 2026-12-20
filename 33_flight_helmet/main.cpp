@@ -219,6 +219,15 @@ int main(int argc, char** argv)
     opaqueDesc.attributes[3].offset = offsetof(zenapp::GltfVertex, uv);
     opaqueDesc.depthTest = true;
     opaqueDesc.cullMode = prisma::CullMode::Back;
+    opaqueDesc.uniformBlockCount = 4;
+    opaqueDesc.uniformBlocks[0].name = "Frame";
+    opaqueDesc.uniformBlocks[0].slot = 0;
+    opaqueDesc.uniformBlocks[1].name = "Ibl";
+    opaqueDesc.uniformBlocks[1].slot = 1;
+    opaqueDesc.uniformBlocks[2].name = "Object";
+    opaqueDesc.uniformBlocks[2].slot = 2;
+    opaqueDesc.uniformBlocks[3].name = "Material";
+    opaqueDesc.uniformBlocks[3].slot = 7;
     opaqueDesc.debugName = "helmet opaque";
     const prisma::PipelineHandle opaquePipeline = driver->createPipeline(opaqueDesc);
 
@@ -242,6 +251,9 @@ int main(int argc, char** argv)
     skyDesc.fragmentShader = skyFragment;
     skyDesc.depthTest = false;
     skyDesc.depthWrite = false;
+    skyDesc.uniformBlockCount = 1;
+    skyDesc.uniformBlocks[0].name = "Frame";
+    skyDesc.uniformBlocks[0].slot = 0;
     skyDesc.debugName = "sky pipeline";
     const prisma::PipelineHandle skyPipeline = driver->createPipeline(skyDesc);
 

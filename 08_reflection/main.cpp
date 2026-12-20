@@ -129,6 +129,9 @@ int main(int argc, char** argv)
     if (ready) ready = mesh.layout(0, &pipelineDesc);
     pipelineDesc.depthTest = true;
     pipelineDesc.cullMode = prisma::CullMode::Back;
+    pipelineDesc.uniformBlockCount = 1;
+    pipelineDesc.uniformBlocks[0].name = "Frame";
+    pipelineDesc.uniformBlocks[0].slot = 0;
     pipelineDesc.debugName = "reflection pipeline";
     const prisma::PipelineHandle pipeline = driver->createPipeline(pipelineDesc);
 

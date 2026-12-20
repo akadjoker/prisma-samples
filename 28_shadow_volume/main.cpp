@@ -686,6 +686,9 @@ int main(int argc, char** argv)
     sceneDesc.cullMode = prisma::CullMode::Back;
 
     sceneDesc.fragmentShader = ambientFragment;
+    sceneDesc.uniformBlockCount = 1;
+    sceneDesc.uniformBlocks[0].name = "Block";
+    sceneDesc.uniformBlocks[0].slot = 0;
     sceneDesc.debugName = "ambient";
     const prisma::PipelineHandle ambientPipeline = driver->createPipeline(sceneDesc);
 
@@ -724,6 +727,9 @@ int main(int argc, char** argv)
     volumeDesc.stencilFront.depthFailOp = prisma::StencilOp::DecrementWrap;
     volumeDesc.stencilBack.compare = prisma::CompareOp::Always;
     volumeDesc.stencilBack.depthFailOp = prisma::StencilOp::IncrementWrap;
+    volumeDesc.uniformBlockCount = 1;
+    volumeDesc.uniformBlocks[0].name = "Block";
+    volumeDesc.uniformBlocks[0].slot = 0;
     volumeDesc.debugName = "shadow volume stencil";
     const prisma::PipelineHandle volumePipeline = driver->createPipeline(volumeDesc);
 

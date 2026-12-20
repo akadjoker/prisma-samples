@@ -136,6 +136,9 @@ int main(int argc, char** argv)
     pipelineDesc.attributes[1].offset = sizeof(float) * 3;
     pipelineDesc.depthTest = true;
     pipelineDesc.cullMode = prisma::CullMode::Back;
+    pipelineDesc.uniformBlockCount = 1;
+    pipelineDesc.uniformBlocks[0].name = "Object";
+    pipelineDesc.uniformBlocks[0].slot = 0;
     pipelineDesc.debugName = "two cubes pipeline";
     const prisma::PipelineHandle pipeline = driver->createPipeline(pipelineDesc);
 
